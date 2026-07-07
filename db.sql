@@ -1,0 +1,65 @@
+CREATE TABLE IF NOT EXISTS distribution_center (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL CHECK (LENGTH(TRIM(name)) > 0)
+);
+
+CREATE TABLE IF NOT EXISTS city (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL CHECK (LENGTH(TRIM(name)) > 0)
+);
+
+CREATE TABLE IF NOT EXISTS category (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL CHECK (LENGTH(TRIM(name)) > 0)
+);
+
+CREATE TABLE IF NOT EXISTS clients (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL CHECK (LENGTH(TRIM(name)) > 0),
+    id_city INTEGER NOT NULL REFERENCES city(id) ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL CHECK (LENGTH(TRIM(name)) > 0),
+    id_category INTEGER NOT NULL REFERENCES category(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    unit_price DECIMAL(10,2) NOT NULL CHECK (stock > 0),
+    stock INTEGER NOT NULL CHECK (stock >= 0)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id SERIAL PRIMARY KEY,
+    order_date DATE DEFAULT CURRENT_DATE,
+    id_client INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    id_distribution_center INTEGER NOT NULL REFERENCES distribution_center(id) ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS details_orders (
+    id SERIAL PRIMARY KEY,
+    id_order INTEGER NOT NULL REFERENCES orders(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    id_product INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT ON UPDATE CASCADE
+    quantity INTEGER NOT NULL CHECK (stock >= 0)
+);
+
+
+INSERT INTO details_orders (id_order, id_product, quantity)
+VALUES (1001,	1,	10),
+(1002,	1,	5),
+(1003,	2,	20),
+(1004,	2,	15),
+(1005,	3,	12),
+(1006,	3,	8),
+(1007,	4,	25),
+(1008,	4,	10),
+(1009,	5,	30),
+(1010,	5,	18),
+(1011,	6,	6),
+(1012,	6,	4),
+(1013,	7,	14),
+(1014,	7,	9),
+(1015,	8,	22),
+(1016,	8,	16),
+(1017,	9,	11),
+(1018,	9,	7),
+(1019,	1,	19),
+(1020,	1,	13)

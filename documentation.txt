@@ -1,0 +1,15 @@
+Analyzing the Excel file, I decided to extract a customers table containing the customer's name and city. 
+The only issue I found is that Supermax is registered twice, once in Bogotá and once in Barranquilla. I treated it as a second branch of the same customer, which is why I separated them. 
+Additionally, since cities are repeated multiple times, I decided to create another table for them and reference them using an ID.
+I created a products table containing the product name, its category, the unit price, and the stock. I decided to create a separate category table to comply with the first normal form and relate it through an ID. This products table would also function as an inventory so the company knows exactly what they have in stock.I created a table for Distribution Centers since they also repeat frequently, making it a separate table or entity.I created a table specifically for orders, which contains the order ID, the date, the customer ID (FK), and the distribution center ID (FK).I created a table for order details, which contains the order ID (FK) from the orders table, the product ID (FK), and the quantity.
+
+
+Analizando el archivo excel, tome la desicion de sacar una tabla de clientes que contiene el nombre del cliente y la cidad del cliente un solo problema que encontre es que supermax esta registrada dos veces una en bogota y otra en barranquilla, yo lo tome como una segunda sede de ese mismo cliente por ello los separe ademas de que como la ciudad se repite varias veces decidi hcerle otra tabla para que la llame mediante el id. 
+
+hice una tabla productos que contiene el nombre del producto, su categoria, el precio unitario y el stock, decidi sacarle una tabla de categria por aprate para que cumpla con la primera norma de noramlizacion y tambien se relacione mediante el id, esta tabla de productos tambie funcionaria como inventarios para que la empresa sepa que tiene realmente.
+
+hice una tabla para Distribution Center ya que igual se repite mucho y le hice una tabla o entidad por aparte.
+
+hice una tabla especificamente ára las ordenes, que contiene el id de la orden, la fecha, el id del cliente FK y el id del centro de distribucion FK.
+
+hice una tabla para los detalles de las ordenes la cual tiene el id de la orden FK de la tabla orders, el id del producto FK y la cantidad.

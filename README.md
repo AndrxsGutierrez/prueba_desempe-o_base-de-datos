@@ -12,7 +12,7 @@ EcoMarket Riwi S.A.S., a company dedicated to the commercialization and distribu
 
 To work with this database, you will need:
 
-- **Docker** — to run the PostgreSQL container. There is no need to install Postgres on your system: Docker downloads the `postgres:17` image and runs it in an isolated container.
+- **Docker** — to run the PostgreSQL container. There is no need to install Postgres on your system: Docker downloads the `postgres:17` image and runs it in an isolssated container.
 - **An SQL client** to connect to the database. Use whichever you prefer:
   - **DataGrip** (JetBrains).
   - **pgAdmin** — web-based, dedicated to Postgres.

@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    container_name: prueba_desempeno
+
+    environment:
+      POSTGRES_DB: prueba
+      POSTGRES_USER: andres
+      POSTGRES_PASSWORD: "123456"
+
+    ports:
+      - "5833:5432"
+
+    volumes:
+      - riwi-db-data:/var/lib/postgresql/data
+
+volumes:
+  riwi-db-data:
